@@ -29,12 +29,14 @@ jobs:
         if: always()
         run: allure generate reports --clean -o allure-report
       - name: Upload des rapports
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: allure-results
           path: reports/
           retention-days: 30
       - name: Upload du rapport HTML Allure 
+        if: always()
         uses: actions/upload-artifact@v5
         with:
           name: allure-html-report
