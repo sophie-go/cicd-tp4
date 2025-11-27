@@ -27,7 +27,9 @@ jobs:
         continue-on-error: true
       - name: Génération rapport
         if: always()
-        run: allure generate reports --clean -o allure-report
+        run: |
+          mkdir -p allure-report
+          allure generate reports --clean -o allure-report
       - name: Upload des rapports
         if: always()
         uses: actions/upload-artifact@v5
